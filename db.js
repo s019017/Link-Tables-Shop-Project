@@ -76,6 +76,7 @@ if(count('customers') === 0){
 
   addCustomer.run('Bruno Woodford','bruno_smells_alot@gmail.com');
   addCustomer.run('Joel Powell','joel_is_a_stinky_boy@gmail.com');
+  addCustomer.run('John Doe','john.doe@gmail.com')
 
   const addOrder = db.prepare(`INSERT INTO orders (customer_id, order_date) VALUES (?,?)`)
 
@@ -84,9 +85,9 @@ if(count('customers') === 0){
 
   const addItem = db.prepare(`INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?,?,?,?)`);
 
-  addItem.run(1,1,69,420.00);
-  addItem.run(2,3,3,3);
-  addItem.run(2,4,15,10);
+  addItem.run(1, 2, 2, 4.99);
+  addItem.run(1, 1, 1, 24.99);
+  addItem.run(2, 4, 1, 129);
 
 }
 
