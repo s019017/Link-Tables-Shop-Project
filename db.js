@@ -14,11 +14,14 @@ const Database = require('better-sqlite3');
 // Load Node's built-in "path" module (builds file paths that work on every computer).
 const path = require('path');
 
+const fs = require('fs');
+
 // Open shop.db in the same folder as this file (__dirname).
 // If shop.db does not exist yet, SQLite creates it.
 const db = new Database(path.join(__dirname, 'shop.db'));
 
 // Create the products table ONLY the first time (IF NOT EXISTS).
+/*
 db.exec(`
   CREATE TABLE IF NOT EXISTS products (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,6 +31,14 @@ db.exec(`
     stock INTEGER NOT NULL DEFAULT 0
   )
 `);
+*/
+
+// Enables checks for foreign keys
+db.pragma('foreign_keys = ON');
+
+// This executes the SQL code found in the schema.sql file.
+db.exec(fs.readFileSync(path.join(__dirname,'schema.sql'),'utf8'))
+
 
 // ---------------------------------------------------------------------
 // NEW: starter data
@@ -56,6 +67,31 @@ if (total === 0) {
   insert.run('Wireless Mouse', 14.5,  'accessories', 0);
   insert.run('Monitor 24"',    129,   'screens',     5);
 }
+
+
+const count = (table) => db.prepare(`SELECT COUNT (*) AS n FROM ${table}`).get().n;
+
+if(count('customers') === 0){
+  const addCustomer = db.prepare(`INSERT INTO customers (name,email) VALUES (?,?)`);
+
+  addCustomer.run('Bruno Woodford','bruno_smells_alot@gmail.com');
+  addCustomer.run('Joel Powell','joel_is_a_stinky_boy@gmail.com');
+
+  const addOrder = db.prepare(`INSERT INTO orders (customer_id, order_date) VALUES (?,?)`)
+
+  addOrder.run(1,'2026-12-25');
+  addOrder.run(2,'2026-12-13');
+
+  const addItem = db.prepare(`INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?,?,?,?)`);
+
+  addItem.run(1,1,69,420.00);
+  addItem.run(2,3,3,3);
+  addItem.run(2,4,15,10);
+
+}
+
+
+
 
 // ---------------------------------------------------------------------
 // NEW: share db with other files (the routes)
