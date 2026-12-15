@@ -80,21 +80,20 @@ function showProducts(products) {
 
   // Loop: run the code inside once for EACH product in the array.
   for (const product of products) {
-    // Create a new list item: <li></li> (it is not on the page yet).
-    const item = document.createElement('li');
-
-    // Ternary: if stock is more than 0 -> 'In stock', otherwise -> 'Sold out'.
-    const stockText = product.stock > 0 ? 'In stock' : 'Sold out';
-
-    // Put the text in the <li>. Template literal `${ }` inserts each value.
-    // toFixed(2) shows the price with 2 decimal places: 14.5 -> "14.50".
-    // textContent (not innerHTML) is SAFER: text from the database is shown
-    // as plain text and can never run as HTML or code.
-    item.textContent = `${product.name} (${product.category}): £${product.price.toFixed(2)} - ${stockText}`;
-
-    // Add the <li> to the end of the list, so it appears on the page.
-    list.append(item);
+    const col = document.createElement('div');
+    col.className = 'col-12 col-sm-6 col-lg-4';
+    col.innerHTML = `
+      <div class="card h-100">
+        <div class="card-body">
+          <h2 class="h5 card-title"></h2>
+          <p class="card-text"></p>
+        </div>
+      </div>`;
+    col.querySelector('.card-title').textContent = product.name;
+    col.querySelector('.card-text').textContent = `£${product.price.toFixed(2)} · ${product.category}`;
+    list.append(col);
   }
+
 }
 
 

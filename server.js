@@ -17,6 +17,8 @@ const path = require('path');
 // Load our routes files. Each one is a Router with a group of routes.
 const productRoutes = require('./routes/products');
 const categoryRoutes = require('./routes/categories');
+const orderRoutes = require('./routes/orders'); 
+const customerRoutes = require('./routes/customers');
 
 // Create the app. "app" is our whole back end.
 const app = express();
@@ -36,6 +38,20 @@ app.use('/api/products', productRoutes);
 
 // Every URL that starts with /api/categories goes to routes/categories.js
 app.use('/api/categories', categoryRoutes);
+
+app.use('/api/orders', orderRoutes); 
+app.use('/api/customers', customerRoutes); 
+
+// 404: no route matched this /api URL
+app.use('/api', (req,res) => {
+  res.status(404).json({ error:`No route for ${req.method} ${req.originalUrl}` });
+});
+
+// 500: any error thrown in a route ends up here (4 parameters)
+app.use((err,req,res,next) => {
+  console.error(err);
+  res.status(500).json({ error:'Something went wrong on the server. Please try again' });
+});
 
 // Start the server. The function runs once it is listening.
 app.listen(PORT, () => {
